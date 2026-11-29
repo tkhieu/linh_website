@@ -7,7 +7,7 @@ Static product site for [Linh](https://github.com/tkhieu/linh) at [linhbrowser.a
 Use Node.js 24.21.0 (pinned in `.node-version`) and pnpm 12.11.2 (pinned in `packageManager`):
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build
 pnpm check
 pnpm preview
@@ -17,14 +17,15 @@ The site is plain HTML and CSS. A small Node build script fetches the latest pub
 
 ## Publishing
 
-`.github/workflows/ci.yml` checks pull requests and pushes to `main`. Cloudflare Pages builds and deploys the connected Git repository. New Linh releases need a fresh Cloudflare deployment to update the site's direct asset links; the stable latest-release page always remains available.
+`.github/workflows/ci.yml` checks pull requests and pushes to `main`, including a local Wrangler deployment dry run. Cloudflare Workers Builds builds and deploys the connected Git repository as the existing `linh-website` Worker. `wrangler.jsonc` serves `dist/` as static assets without a Worker script. `public/_headers` is copied to `dist/` during the build; Workers applies its response headers and does not expose the file as an asset. `pnpm preview` starts local `wrangler dev` on port 5918.
 
 The repository owner must connect the site in Cloudflare:
 
-1. Go to **Workers & Pages → Create → Connect to Git** and choose `tkhieu/linh_website`.
-2. Set the production branch to `main`, build command to `pnpm build`, and output directory to `dist`. Set the build variable `PNPM_VERSION=12.11.2` to match `packageManager`; Cloudflare's build image may have an older pnpm preinstalled. `GITHUB_TOKEN` is optional.
-3. Under **Custom domains**, add `linhbrowser.app`. Because the domain is a zone in the same Cloudflare account, Cloudflare creates the DNS record when you confirm it; do not add GitHub Pages A or AAAA records.
+1. In **Workers & Pages → linh-website → Settings → Build**, connect `tkhieu/linh_website` if needed and select production branch `main`. Set the repository root to `/` (the repository root), build command to `pnpm build`, and deploy command to `pnpm run deploy`. No output directory setting is needed: `wrangler.jsonc` points to `./dist`.
+2. Set the build variable `PNPM_VERSION=12.11.2` to match `packageManager` if the build image does not select it automatically. `GITHUB_TOKEN` is an optional build variable that raises the GitHub API rate limit. No Cloudflare API token is needed in this repository's GitHub CI.
+3. Enable preview builds for non-production branches if wanted. Keep the default preview command `npx wrangler preview`, which creates isolated Worker Previews. `npx wrangler versions upload` is an alternative if a version URL rather than an isolated Preview is desired.
+4. Under the `linh-website` Worker's **Custom domains**, attach `linhbrowser.app`. Remove or reassign any old Hello world Worker route or custom domain that conflicts with it.
 
-Cloudflare Pages provides preview deployments and PR links for non-production branches after the Git integration is connected. Build-time release links refresh on a new deployment, not automatically when the app publishes a release.
+Build-time release links refresh on a new deployment, not automatically when the app publishes a release.
 
 The `picker` slot is a source-based sample of the incoming-link chooser. Replace it with a real picker screenshot showing a safe example URL and the installed browser/profile choices. The `rules` slot is a source-based sample of the Settings routes view. Replace it with a real rules screenshot showing a URL, its matching rule, and its destination. Both slots accept a screenshot through `window.hallmarkSlots({ picker: { src, alt }, rules: { src, alt } })`; static samples remain visible without JavaScript. Remove private account names or URLs from captures.
