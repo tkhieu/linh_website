@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Linh sends links to the browser and profile where they belong. Download for macOS, Windows, Fedora, or Ubuntu and Debian.">
   <title>Linh | Send every link to its place</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.7d40cfea.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wght@700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
                   <div class="sample-table-head"><span>No</span><span>Route / matches</span><span>Departs to</span></div>
                   <div class="sample-row"><span>01</span><div><strong>Work links</strong><small>*.company.com</small></div><strong>Chrome (Work)</strong></div>
                   <div class="sample-row"><span>02</span><div><strong>Meetings</strong><small>meet.google.com</small></div><strong>Firefox</strong></div>
-                  <div class="sample-row"><span>00</span><div><strong>No match</strong><small>any other link</small></div><strong>Ask (picker)</strong></div>
+                  <div class="sample-row"><span>—</span><div><strong>No match</strong><small>any other link</small></div><strong>Ask (picker)</strong></div>
                 </div>
                 <div class="sample-side"><span>Try a URL</span><div class="sample-input">https://docs.company.com/handbook</div><div class="sample-step">01&nbsp; Read link</div><div class="sample-step active">02&nbsp; Match Work links</div><div class="sample-step">03&nbsp; Open destination</div><div class="sample-result"><span>Departs to</span><strong>Chrome (Work)</strong></div></div>
               </div>
@@ -88,6 +88,6 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="/">LINH</a><div><a href="https://github.com/tkhieu/linh">GitHub</a><a href="{{LATEST_URL}}">Releases</a><a href="/privacy/">Privacy</a></div><span>Links to their place.</span></div></footer>
-  <script>window.hallmarkSlots = (items) => { for (const [key, value] of Object.entries(items)) { const slot = document.querySelector(`[data-slot="${key}"]`); if (!slot) continue; const image = new Image(); image.src = typeof value === 'string' ? value : value.src; image.alt = typeof value === 'string' ? slot.dataset.alt || '' : value.alt || slot.dataset.alt || ''; slot.prepend(image); } };</script>
+  <script src="./slots.js"></script>
 </body>
 </html>
