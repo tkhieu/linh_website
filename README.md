@@ -13,7 +13,7 @@ pnpm check
 pnpm preview
 ```
 
-The site is plain HTML and CSS. A small Node build script fetches the latest public release from GitHub, selects the exact DMG, RPM, DEB, and setup.exe assets, and writes static links into `dist/`. If GitHub's API or an asset is unavailable, that platform links to the stable [latest release](https://github.com/tkhieu/linh/releases/latest) page. Cloudflare builds do not need a GitHub token; `GITHUB_TOKEN` is an optional build variable that raises the API rate limit on shared builders. No client-side JavaScript is needed for downloads or navigation. The only site script lets a future local screenshot replace a labelled product sample.
+The site is plain HTML and CSS. A small Node build script fetches the latest public release from GitHub, selects the exact DMG, RPM, DEB, and setup.exe assets, and writes static links into `dist/`. If GitHub's API or an asset is unavailable, that platform links to the stable [latest release](https://github.com/tkhieu/linh/releases/latest) page. Cloudflare's shared builders can receive a GitHub API 403 without `GITHUB_TOKEN`; then the download buttons link to the releases page instead of direct assets. Set `GITHUB_TOKEN` as a secret build variable using a fine-grained token scoped to the public `tkhieu/linh` repository with read-only Contents permission. No client-side JavaScript is needed for downloads or navigation. The only site script lets a future local screenshot replace a labelled product sample.
 
 ## Publishing
 
@@ -21,9 +21,9 @@ The site is plain HTML and CSS. A small Node build script fetches the latest pub
 
 The repository owner must connect the site in Cloudflare:
 
-1. In **Workers & Pages → linh-website → Settings → Build**, connect `tkhieu/linh_website` if needed and select production branch `main`. Set the repository root to `/` (the repository root), build command to `pnpm build`, and deploy command to `pnpm run deploy`. No output directory setting is needed: `wrangler.jsonc` points to `./dist`.
-2. Set the build variable `PNPM_VERSION=12.11.2` to match `packageManager` if the build image does not select it automatically. `GITHUB_TOKEN` is an optional build variable that raises the GitHub API rate limit. No Cloudflare API token is needed in this repository's GitHub CI.
-3. Enable preview builds for non-production branches if wanted. Keep the default preview command `npx wrangler preview`, which creates isolated Worker Previews. `npx wrangler versions upload` is an alternative if a version URL rather than an isolated Preview is desired.
+1. In **Workers & Pages → linh-website → Settings → Build**, connect `tkhieu/linh_website` if needed and select production branch `main`. Set the repository root to `/` (the repository root), build command to `pnpm build`, and production deploy command to `pnpm run deploy`. `npx wrangler deploy` is equivalent because Wrangler is pinned and `wrangler.jsonc` exists. No output directory setting is needed: `wrangler.jsonc` points to `./dist`.
+2. Set the build variable `PNPM_VERSION=12.11.2` to match `packageManager` if the build image does not select it automatically. Set `GITHUB_TOKEN` as a secret build variable for direct download links (see above). No Cloudflare API token is needed in this repository's GitHub CI.
+3. Enable preview builds for non-production branches if wanted. Keep the dashboard's default non-production deploy command `npx wrangler preview` (`pnpm exec wrangler preview` is equivalent). The empty `previews` block in `wrangler.jsonc` lets this command create isolated Worker Previews. `npx wrangler versions upload` is an alternative if a version URL rather than an isolated Preview is desired.
 4. Under the `linh-website` Worker's **Custom domains**, attach `linhbrowser.app`. Remove or reassign any old Hello world Worker route or custom domain that conflicts with it.
 
 Build-time release links refresh on a new deployment, not automatically when the app publishes a release.
