@@ -1,0 +1,27 @@
+[
+ {
+  "shape": "Link dispatch",
+  "theme": "custom",
+  "axes": "light/mono/cool",
+  "hero": "incoming URL beside picker",
+  "nav": "compact sign",
+  "footer": "destination list",
+  "imagery": "product built in two replaceable slots",
+  "photos": [],
+  "entry": "app-source pickup",
+  "fingerprint": "picker-rules-profiles-downloads-privacy",
+  "sections": [
+   "hero",
+   "routing",
+   "profiles",
+   "downloads",
+   "source",
+   "footer"
+  ],
+  "signature": "incoming link in browser picker",
+  "waived": [],
+  "prompt": "Initial Linh product website for download",
+  "date": "2026-11-29",
+  "mode": "build"
+ }
+]

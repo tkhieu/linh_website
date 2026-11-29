@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Linh sends links to the browser and profile where they belong. Download for macOS, Windows, Fedora, or Ubuntu and Debian.">
+  <title>Linh | Send every link to its place</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header class="site-nav">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a class="wordmark" href="/">LINH</a>
+      <div class="nav-links"><a href="#routing">Routing</a><a href="#profiles">Profiles</a><a class="nav-download" href="#downloads">Download</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Every link finds its place.</h1>
+        <p class="hero-lede">Choose a browser once. Let routes remember where links belong.</p>
+        <div class="hero-actions"><a class="button" href="#downloads">Download Linh</a><a class="text-link" href="#routing">See routing rules</a></div>
+      </div>
+      <figure class="hero-visual">
+        <div class="picker-slot" data-slot="picker" data-alt="Linh picker showing an incoming GitHub link and browser profile choices">
+          <div class="picker" aria-label="Example Linh browser picker">
+            <div class="picker-incoming"><span class="picker-label">Incoming link</span><p class="picker-host">github.com</p><span class="picker-url">https://github.com/tkhieu/linh</span></div>
+            <div class="picker-targets"><div class="picker-head"><span>Depart via</span><span>Key</span></div><ol class="picker-list"><li class="selected"><span class="picker-icon">C</span><span>Chrome (Work)</span><kbd>1</kbd></li><li><span class="picker-icon">C</span><span>Chrome (Personal)</span><kbd>2</kbd></li><li><span class="picker-icon">F</span><span>Firefox</span><kbd>3</kbd></li><li><span class="picker-icon">S</span><span>Safari</span><kbd>4</kbd></li></ol></div>
+            <div class="picker-shortcuts"><span>1 to 9 open</span><span>↑↓ select</span><span>↵ open</span><span>esc cancel</span></div>
+          </div>
+        </div>
+        <figcaption class="visual-caption">Picker example, built from Linh’s UI</figcaption>
+      </figure>
+    </section>
+    <section class="routing" id="routing" aria-labelledby="routing-title">
+      <div class="container">
+        <div class="section-intro"><h2 id="routing-title">A rule knows the exit.</h2><p>Routes are checked in order. The first matching URL goes to its chosen browser or profile.</p></div>
+        <figure class="rules-figure">
+          <div class="rules-slot" data-slot="rules" data-alt="Linh Settings rules view showing a company URL routed to a work profile">
+            <div class="settings-sample" aria-label="Example Linh Settings rules view">
+              <div class="sample-topbar"><strong>LINH</strong><span>/ link dispatch</span><span class="sample-tabs">General&nbsp;&nbsp; Browsers&nbsp;&nbsp; <b>Rules</b>&nbsp;&nbsp; Updates</span></div>
+              <div class="sample-content">
+                <div class="sample-board">
+                  <div class="sample-board-heading"><div><h3>Routes</h3><p>Every link is checked against routes in order. First match departs.</p></div><span class="sample-add">+ New route</span></div>
+                  <div class="sample-table-head"><span>No</span><span>Route / matches</span><span>Departs to</span></div>
+                  <div class="sample-row"><span>01</span><div><strong>Work links</strong><small>*.company.com</small></div><strong>Chrome (Work)</strong></div>
+                  <div class="sample-row"><span>02</span><div><strong>Meetings</strong><small>meet.google.com</small></div><strong>Firefox</strong></div>
+                  <div class="sample-row"><span>00</span><div><strong>No match</strong><small>any other link</small></div><strong>Ask (picker)</strong></div>
+                </div>
+                <div class="sample-side"><span>Try a URL</span><div class="sample-input">https://docs.company.com/handbook</div><div class="sample-step">01&nbsp; Read link</div><div class="sample-step active">02&nbsp; Match Work links</div><div class="sample-step">03&nbsp; Open destination</div><div class="sample-result"><span>Departs to</span><strong>Chrome (Work)</strong></div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="visual-caption">Example route, built from Linh’s Settings UI</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="profiles container" id="profiles" aria-labelledby="profiles-title">
+      <div class="profiles-heading"><h2 id="profiles-title">Profiles stay separate.</h2><p>Keep work and personal Chromium profiles distinct. Linh also offers installed browsers such as Firefox and Safari.</p></div>
+      <div class="profile-list" aria-label="Example destinations">
+        <div><span>Work links</span><strong>Chrome (Work)</strong><span class="profile-live">Routed</span></div>
+        <div><span>Personal links</span><strong>Chrome (Personal)</strong><span>Available</span></div>
+        <div><span>Everything else</span><strong>Ask in picker</strong><span>Available</span></div>
+      </div>
+      <p class="sample-note">Example destinations. Your picker shows the browsers and profiles installed on your computer.</p>
+    </section>
+    <section class="downloads" id="downloads" aria-labelledby="downloads-title">
+      <div class="container">
+        <div class="downloads-head"><h2 id="downloads-title">Install Linh.</h2><p>Latest release: <a href="{{LATEST_URL}}">{{LATEST_LABEL}}</a>.</p></div>
+        <div class="download-list">
+          <article class="download-row"><div><h3>macOS</h3><p>macOS 13 or later. Universal DMG, signed and notarized.</p></div><a class="download-link" href="{{MAC_URL}}">Download DMG</a></article>
+          <article class="download-row"><div><h3>Fedora</h3><p>Use the RPM or Copr.</p><code>sudo dnf copr enable hieutk/linh &amp;&amp; sudo dnf install linh</code></div><a class="download-link" href="{{FEDORA_URL}}">Download RPM</a></article>
+          <article class="download-row"><div><h3>Ubuntu / Debian</h3><p>Download the amd64 DEB, then install the file.</p><code>sudo apt install ./linh_*.deb</code></div><a class="download-link" href="{{DEB_URL}}">Download DEB</a></article>
+          <article class="download-row"><div><h3>Windows</h3><p>Windows 10 version 1809 or later. The setup.exe is not code-signed yet.</p></div><a class="download-link" href="{{WINDOWS_URL}}">Download setup.exe</a></article>
+        </div>
+        <p class="release-note">Flathub is coming.</p>
+      </div>
+    </section>
+    <section class="source container" id="source" aria-labelledby="source-title">
+      <div><h2 id="source-title">Open code. Local choices.</h2><p>Linh is GPL-3.0-only. Routing settings stay on your computer. A link is opened by your chosen browser; Linh does not send it to a routing service.</p></div>
+      <div class="source-aside"><p>No telemetry. Direct download builds contact GitHub Releases for update checks and signed packages.</p><a class="text-link" href="/privacy/">Read the privacy policy</a><a class="text-link" href="https://github.com/tkhieu/linh">View source on GitHub</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="/">LINH</a><div><a href="https://github.com/tkhieu/linh">GitHub</a><a href="{{LATEST_URL}}">Releases</a><a href="/privacy/">Privacy</a></div><span>Links to their place.</span></div></footer>
+  <script>window.hallmarkSlots = (items) => { for (const [key, value] of Object.entries(items)) { const slot = document.querySelector(`[data-slot="${key}"]`); if (!slot) continue; const image = new Image(); image.src = typeof value === 'string' ? value : value.src; image.alt = typeof value === 'string' ? slot.dataset.alt || '' : value.alt || slot.dataset.alt || ''; slot.prepend(image); } };</script>
+</body>
+</html>

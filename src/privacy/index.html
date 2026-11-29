@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Linh privacy policy: routing configuration stays local, no telemetry is collected, and direct download builds use GitHub Releases for updates.">
+  <title>Privacy | Linh</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header class="site-nav"><nav class="container nav-inner" aria-label="Main navigation"><a class="wordmark" href="/">LINH</a><div class="nav-links"><a href="/#routing">Routing</a><a href="/#profiles">Profiles</a><a class="nav-download" href="/#downloads">Download</a></div></nav></header>
+  <main class="container simple-main privacy-main">
+    <h1>Privacy</h1>
+    <p>No telemetry or link contents are collected. Routing runs on your device.</p>
+    <a class="button privacy-action" href="/#downloads">Download Linh</a>
+    <h2>What stays on your device</h2>
+    <p>Rules, profiles, and browser choices stay in local configuration. Your chosen browser makes the network request. The Mac App Store variant omits the network-client entitlement.</p>
+    <h2>Update requests</h2>
+    <p>Direct downloads check GitHub Releases for <code>latest.json</code> and fetch signed packages there when you install an update. Store and distribution builds update through their own channel.</p>
+    <h2>Source and questions</h2>
+    <p>You can inspect the <a href="https://github.com/tkhieu/linh">GPL-3.0-only source code</a>. For privacy questions, use the project’s <a href="https://github.com/tkhieu/linh/issues">GitHub issue tracker</a>.</p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="/">LINH</a><div><a href="https://github.com/tkhieu/linh">GitHub</a><a href="{{LATEST_URL}}">Releases</a><a href="/privacy/" aria-current="page">Privacy</a></div><span>Links to their place.</span></div></footer>
+</body>
+</html>

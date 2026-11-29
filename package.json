@@ -1,0 +1,14 @@
+{
+  "name": "linh-website",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check scripts/build.mjs && node scripts/check.mjs",
+    "preview": "python3 -m http.server 5918 --directory dist"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.32.0"
+  }
+}
