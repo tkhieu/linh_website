@@ -1,0 +1,5 @@
+{
+  "material": "Real Linh product behavior from the read-only application repository README.md:4-13 and ui/src/prompt/PromptApp.tsx:182-217; release files and signing from docs/release.md:3-61; updater endpoint from src-tauri/tauri.conf.json:84-87; palette and type from ui/src/styles.css:13-45.",
+  "preserved": "Product vocabulary, version selected from the latest public release at build time, supported platform boundaries, local configuration, and GitHub update endpoint.",
+  "introduced": "A static site with a replaceable source-based picker and Settings sample, platform download links, privacy route, and Cloudflare Pages Git integration instructions. GitHub Actions checks builds only. No product screenshots existed, and browser-only Tauri screens could not show populated product state."
+}
